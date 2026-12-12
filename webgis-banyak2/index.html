@@ -21,6 +21,12 @@
 
 		// 2. Menampilkan layer titik, polygon, + popup
 		var layerTitik = L.geoJSON(titik, {
+			style: {
+				fillColor: 'orange',
+				fillOpacity: 0.4,
+				color: 'red',
+				weight: 2
+			};
 			onEachFeature: function (feature, layer) {
 				layer.bindPopup(feature.properties.name)
 			}
