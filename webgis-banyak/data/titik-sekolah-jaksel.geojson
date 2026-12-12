@@ -1,0 +1,14 @@
+var titik = {
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "nama": "SMA Negeri 3 Jakarta", "jenjang": "SMA", "status": "Negeri" }, "geometry": { "type": "Point", "coordinates": [106.8325, -6.2128] } },
+    { "type": "Feature", "properties": { "nama": "SMA Negeri 6 Jakarta", "jenjang": "SMA", "status": "Negeri" }, "geometry": { "type": "Point", "coordinates": [106.7990, -6.2442] } },
+    { "type": "Feature", "properties": { "nama": "SMA Negeri 70 Jakarta", "jenjang": "SMA", "status": "Negeri" }, "geometry": { "type": "Point", "coordinates": [106.7975, -6.2450] } },
+    { "type": "Feature", "properties": { "nama": "SMA Negeri 8 Jakarta", "jenjang": "SMA", "status": "Negeri" }, "geometry": { "type": "Point", "coordinates": [106.8405, -6.2390] } },
+    { "type": "Feature", "properties": { "nama": "SMA Negeri 28 Jakarta", "jenjang": "SMA", "status": "Negeri" }, "geometry": { "type": "Point", "coordinates": [106.8195, -6.2960] } },
+    { "type": "Feature", "properties": { "nama": "SMA Negeri 29 Jakarta", "jenjang": "SMA", "status": "Negeri" }, "geometry": { "type": "Point", "coordinates": [106.8350, -6.2880] } },
+    { "type": "Feature", "properties": { "nama": "Universitas Al-Azhar Indonesia", "jenjang": "Perguruan Tinggi", "status": "Swasta" }, "geometry": { "type": "Point", "coordinates": [106.7985, -6.2350] } },
+    { "type": "Feature", "properties": { "nama": "Universitas Nasional", "jenjang": "Perguruan Tinggi", "status": "Swasta" }, "geometry": { "type": "Point", "coordinates": [106.8350, -6.2970] } },
+    { "type": "Feature", "properties": { "nama": "Universitas Pancasila", "jenjang": "Perguruan Tinggi", "status": "Swasta" }, "geometry": { "type": "Point", "coordinates": [106.8240, -6.3330] } }
+  ]
+};

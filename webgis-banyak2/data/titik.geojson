@@ -1,0 +1,12 @@
+titik = {
+"type": "FeatureCollection",
+"name": "titik",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{"type":"Feature","properties":{"nama":"Kebun Raya Bogor","kategori":"Taman Kota","lat":"-6.5976","lng":"106.7995"},"geometry":{"type":"Point","coordinates":[106.7995,-6.5976]}},
+{"type":"Feature","properties":{"nama":"Kampus IPB Baranangsiang","kategori":"Pendidikan","lat":"-6.6015","lng":"106.8056"},"geometry":{"type":"Point","coordinates":[106.8056,-6.6015]}},
+{"type":"Feature","properties":{"nama":"Stasiun Bogor","kategori":"Transportasi","lat":"-6.5950","lng":"106.7905"},"geometry":{"type":"Point","coordinates":[106.7905,-6.595]}},
+{"type":"Feature","properties":{"nama":"Tugu Kujang","kategori":"Monumen","lat":"-6.6014","lng":"106.8051"},"geometry":{"type":"Point","coordinates":[106.8051,-6.6014]}},
+{"type":"Feature","properties":{"nama":"Botani Square","kategori":"Pusat Perbelanjaan","lat":"-6.6019","lng":"106.8072"},"geometry":{"type":"Point","coordinates":[106.8072,-6.6019]}}
+]
+};

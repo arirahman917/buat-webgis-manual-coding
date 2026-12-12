@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Webgis ke 2</title>
+	<link rel='stylesheet' href='leaflet/leaflet.css'>
+	<style>#map {height: 100vh; background: #dfe9f3;}</style>
+</head>
+<body>
+	<div id='map'></div>
+	<script src='leaflet/leaflet.js'></script>
+	<!-- Pengambilan data geojson -->
+	<script src='data/polygon.geojson'></script>
+	<script src='data/titik.geojson'></script>
+
+	<script>
+		// 1. Inisalisasi peta dan basemap
+		var map = L.map('map');
+		L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+			attribution: '&copy; Esri Basemap'
+		}).addTo(map);
+
+		// 2. Menampilkan layer titik, polygon, + popup
+		var layerTitik = L.geoJSON(titik, {
+			onEachFeature: function (feature, layer) {
+				layer.bindPopup(feature.properties.name)
+			}
+		}).addTo(map);
+
+		var layerPolygon = L.geoJSON(polygon, {
+			onEachFeature: function (feature, layer) {
+				layer.bindPopup(feature.properties.name)
+			}
+		}).addTo(map);
+
+		// 3. Otomatis kamera mengarah ke polygon dituju
+		map.fitBounds(layerPolygon.getBounds());
+
+		// 4. Membuat overlay layer
+		var overlay = {
+			'Titik' : layerTitik,
+			'Polygon' : layerPolygon
+		}
+		
+		L.control.layers(null, overlay).addTo(map);
+	</script>
+</body>
+</html>

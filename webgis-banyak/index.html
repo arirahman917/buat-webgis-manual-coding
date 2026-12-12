@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Webgis</title>
+	<link rel='stylesheet' href='leaflet/leaflet.css'>
+	<style>#map {height: 100vh; background: #dfe9f3;}</style>
+</head>
+<body>
+	<div id='map'></div>
+
+	<!-- Memanggil leaflet serta data titik dan polygon -->
+	<script src='leaflet/leaflet.js'></script>
+	<script src='data/titik-sekolah-jaksel.geojson'></script>
+	<script src='data/polygon-jaksel.geojson'></script>
+
+	<script>
+		// 1. Inisialisasi peta dan basemap
+		var map = L.map('map');
+		L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+			atribution: '&copy; Esri BaseMap'
+		}).addTo(map);
+
+		// 2. Menyimpan data titik dan polygon
+		// var dataTitik = {};
+		// var dataPolygon = {};
+		
+		// 2. Menampilkan layer titik dan polygon + popup
+		var layerTitik = L.geoJSON(titik, {
+			onEachFeature: function (feature, layer) {
+				layer.bindPopup(feature.properties.nama);
+			}
+		}).addTo(map);
+		
+		var layerPolygon = L.geoJSON(polygon, {
+			onEachFeature: function (feature, layer) {
+				layer.bindPopup(feature.properties.name);
+			}
+		}).addTo(map);
+		
+		// 3. Menyesuaikan kamera ke polygon yang dituju
+		map.fitBounds(layerPolygon.getBounds());
+		
+		// 4. Membuat checkbox layer titik & polygon di atas kanan
+		var checkbox = {
+			'Titik' : layerTitik,
+			'Polygon' : layerPolygon
+		}
+		L.control.layers(null, checkbox).addTo(map);
+	</script>
+</body>
+</html>
